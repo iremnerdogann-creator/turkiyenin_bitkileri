@@ -2121,4 +2121,32 @@ const EXTRA_CONCEPT_QUESTIONS = [
       'Tüm gerçek çay çeşitleri aynı "Camellia sinensis" yapraklarından elde edilir; rengini ve tadını hasat zamanı ile oksidasyon derecesi belirler.',
     accent: '#15803D'
   },
-  
+  {
+    type: 'concept',
+    question: 'Afyonkarahisar Eber Gölü çevresinde yaşayan endemik "Eber Sarısı"nı (Thermopsis turcica) dünya botanik tarihinde eşsiz kılan özellik nedir?',
+    options: [
+      'Sadece kar altında çiçek açması',
+      'Baklagiller familyasında tek bir çiçekten 3 ayrı meyve (karpel) oluşturabilen dünyadaki tek tür olması',
+      'Deniz suyunun altında yaşaması',
+      '100 metre boya ulaşan bir ağaç olması'
+    ],
+    correctIndex: 1,
+    explanation:
+      'Dünyadaki yaklaşık 20.000 baklagil türünde tek çiçekten 1 meyve oluşurken, yalnızca Türkiye’ye özgü Eber Sarısı tek çiçekten 3 serbest meyve oluşturur!',
+    accent: '#CA8A04'
+  },
+  {
+    type: 'concept',
+    question: 'Doğada "Göknar" (Abies) ile "Ladin" (Picea) ağaçlarını kozalaklarına bakarak en kolay nasıl ayırt edersin?',
+    options: [
+      'Göknar kozalakları dalların üzerinde DİK durur, Ladin kozalakları ise AŞAĞI SARKAR',
+      'Ladin ağaçlarında hiç kozalak oluşmaz',
+      'Göknar kozalakları yalnızca kışın mavi renk alır',
+      'İkisinin de kozalakları toprak altında büyür'
+    ],
+    correctIndex: 0,
+    explanation:
+      'Harika bir saha kuralı: Kazdağı Göknarı gibi göknarların kozalakları mum gibi yukarı dik durur; Doğu Ladini’nin kozalakları ise dallardan aşağı sarkar!',
+    accent: '#065F46'
+  }
+];
