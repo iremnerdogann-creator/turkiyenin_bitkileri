@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <linearGradient id="aegeanBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="52%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#D1FAE5"/>
+    </linearGradient>
+    <radialGradient id="sunWash" cx="72%" cy="22%" r="38%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="palmGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="45%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#115E59"/>
+    </linearGradient>
+    <radialGradient id="dateFruit" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="45%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#9A3412"/>
+    </radialGradient>
+    <filter id="palmDrop" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="2" dy="8" stdDeviation="8" flood-color="#78350F" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#aegeanBg)"/>
+  <circle cx="580" cy="220" r="300" fill="url(#sunWash)"/>
+  <ellipse cx="220" cy="720" rx="220" ry="150" fill="#5EEAD4" opacity="0.2" transform="rotate(-18 220 720)"/>
+
+  <!-- Soft distant coastal Datça palm silhouette -->
+  <g opacity="0.14" fill="#0F766E">
+    <path d="M 145,910 C 155,790 165,690 175,610 L 195,610 C 185,695 178,795 172,910 Z"/>
+    <path d="M 185,615 C 120,560 70,575 40,615 C 88,595 135,600 185,615 Z"/>
+    <path d="M 185,615 C 135,530 100,510 75,515 C 122,535 152,570 185,615 Z"/>
+    <path d="M 185,615 C 245,540 295,555 325,595 C 275,578 230,588 185,615 Z"/>
+  </g>
+
+  <g filter="url(#palmDrop)">
+    <!-- Arching feathery bluish-green Datça palm frond 1 (upper left) -->
+    <g>
+      <path d="M 415,430 C 310,300 205,210 95,165" fill="none" stroke="#115E59" stroke-width="11" stroke-linecap="round"/>
+      <!-- Pinnate leaflets along frond 1 -->
+      <path d="M 380,385 L 285,220 L 348,350 Z" fill="url(#palmGreen)"/>
+      <path d="M 355,355 L 225,180 L 320,320 Z" fill="url(#palmGreen)"/>
+      <path d="M 315,315 L 165,155 L 280,285 Z" fill="url(#palmGreen)"/>
+      <path d="M 265,270 L 115,130 L 230,245 Z" fill="url(#palmGreen)"/>
+      <path d="M 215,230 L 70,130 L 180,210 Z" fill="url(#palmGreen)"/>
+      <path d="M 375,390 L 225,380 L 345,358 Z" fill="#0F766E"/>
+      <path d="M 335,345 L 175,335 L 300,315 Z" fill="#0F766E"/>
+      <path d="M 285,300 L 125,288 L 250,270 Z" fill="#0F766E"/>
+      <path d="M 225,250 L 75,242 L 195,226 Z" fill="#0F766E"/>
+    </g>
+
+    <!-- Arching feathery Datça palm frond 2 (upper right) -->
+    <g>
+      <path d="M 420,425 C 515,280 615,195 725,155" fill="none" stroke="#115E59" stroke-width="11" stroke-linecap="round"/>
+      <path d="M 445,388 L 510,200 L 478,350 Z" fill="url(#palmGreen)"/>
+      <path d="M 480,348 L 575,165 L 515,310 Z" fill="url(#palmGreen)"/>
+      <path d="M 525,302 L 645,140 L 560,268 Z" fill="url(#palmGreen)"/>
+      <path d="M 575,255 L 705,125 L 615,225 Z" fill="url(#palmGreen)"/>
+      <path d="M 455,385 L 620,355 L 490,348 Z" fill="#0F766E"/>
+      <path d="M 498,335 L 670,305 L 535,300 Z" fill="#0F766E"/>
+      <path d="M 548,285 L 718,255 L 585,255 Z" fill="#0F766E"/>
+      <path d="M 605,235 L 755,215 L 640,210 Z" fill="#0F766E"/>
+    </g>
+
+    <!-- Central vertical sunlit frond -->
+    <g>
+      <path d="M 416,430 C 414,290 412,185 408,82" fill="none" stroke="#0D9488" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 414,340 L 315,245 L 414,300 Z" fill="#14B8A6"/>
+      <path d="M 414,340 L 515,245 L 414,300 Z" fill="#14B8A6"/>
+      <path d="M 412,265 L 325,175 L 412,228 Z" fill="#0D9488"/>
+      <path d="M 412,265 L 500,175 L 412,228 Z" fill="#0D9488"/>
+      <path d="M 410,192 L 348,118 L 410,158 Z" fill="#14B8A6"/>
+      <path d="M 410,192 L 474,118 L 410,158 Z" fill="#14B8A6"/>
+    </g>
+
+    <!-- ===== GOLDEN-AMBER HANGING DATE CLUSTER (Datça Hurması Salkımı) ===== -->
+    <path d="M 418,415 C 425,475 430,520 422,575" fill="none" stroke="#D97706" stroke-width="14" stroke-linecap="round"/>
+    <!-- Branching golden fruit strands -->
+    <g stroke="#EAB308" stroke-width="4" fill="none" stroke-linecap="round">
+      <path d="M 422,540 C 370,585 330,680 315,795"/>
+      <path d="M 422,545 C 392,615 375,715 370,845"/>
+      <path d="M 424,545 C 428,630 432,735 430,865"/>
+      <path d="M 426,545 C 468,615 488,715 492,838"/>
+      <path d="M 428,540 C 502,590 540,680 550,785"/>
+    </g>
+
+    <!-- Abundant oval amber-terracotta dates -->
+    <g>
+      <ellipse cx="332" cy="645" rx="18" ry="26" fill="url(#dateFruit)" transform="rotate(14 332 645)"/>
+      <ellipse cx="320" cy="708" rx="18" ry="27" fill="url(#dateFruit)" transform="rotate(8 320 708)"/>
+      <ellipse cx="316" cy="775" rx="17" ry="25" fill="url(#dateFruit)"/>
+
+      <ellipse cx="384" cy="625" rx="19" ry="27" fill="url(#dateFruit)" transform="rotate(6 384 625)"/>
+      <ellipse cx="378" cy="692" rx="20" ry="28" fill="url(#dateFruit)"/>
+      <ellipse cx="372" cy="762" rx="19" ry="28" fill="url(#dateFruit)"/>
+      <ellipse cx="372" cy="830" rx="18" ry="26" fill="url(#dateFruit)"/>
+
+      <ellipse cx="430" cy="605" rx="20" ry="28" fill="url(#dateFruit)"/>
+      <ellipse cx="432" cy="675" rx="21" ry="29" fill="url(#dateFruit)"/>
+      <ellipse cx="432" cy="748" rx="20" ry="29" fill="url(#dateFruit)"/>
+      <ellipse cx="430" cy="822" rx="20" ry="28" fill="url(#dateFruit)"/>
+      <ellipse cx="430" cy="884" rx="18" ry="25" fill="url(#dateFruit)"/>
+
+      <ellipse cx="478" cy="625" rx="19" ry="27" fill="url(#dateFruit)" transform="rotate(-8 478 625)"/>
+      <ellipse cx="486" cy="695" rx="20" ry="28" fill="url(#dateFruit)" transform="rotate(-4 486 695)"/>
+      <ellipse cx="490" cy="768" rx="19" ry="27" fill="url(#dateFruit)"/>
+      <ellipse cx="492" cy="836" rx="18" ry="25" fill="url(#dateFruit)"/>
+
+      <ellipse cx="528" cy="650" rx="18" ry="26" fill="url(#dateFruit)" transform="rotate(-14 528 650)"/>
+      <ellipse cx="542" cy="715" rx="18" ry="26" fill="url(#dateFruit)" transform="rotate(-8 542 715)"/>
+      <ellipse cx="548" cy="780" rx="17" ry="25" fill="url(#dateFruit)"/>
+    </g>
+  </g>
+</svg>

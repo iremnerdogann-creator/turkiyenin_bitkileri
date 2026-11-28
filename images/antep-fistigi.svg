@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <radialGradient id="pistBg" cx="50%" cy="44%" r="65%">
+      <stop offset="0%" stop-color="#F8FEF5"/>
+      <stop offset="52%" stop-color="#ECFCCB"/>
+      <stop offset="100%" stop-color="#FDE6D2"/>
+    </radialGradient>
+    <linearGradient id="pistLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#84CC16"/>
+      <stop offset="52%" stop-color="#4D7C0F"/>
+      <stop offset="100%" stop-color="#365314"/>
+    </linearGradient>
+    <linearGradient id="hullCoral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="45%" stop-color="#FB7185"/>
+      <stop offset="100%" stop-color="#BE123C"/>
+    </linearGradient>
+    <linearGradient id="kernelGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BEF264"/>
+      <stop offset="48%" stop-color="#65A30D"/>
+      <stop offset="100%" stop-color="#3F6212"/>
+    </linearGradient>
+    <filter id="pDrop" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="2" dy="9" stdDeviation="9" flood-color="#365314" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#pistBg)"/>
+  <ellipse cx="480" cy="360" rx="260" ry="210" fill="#FDA4AF" opacity="0.2"/>
+  <ellipse cx="280" cy="680" rx="220" ry="150" fill="#BEF264" opacity="0.22"/>
+
+  <g filter="url(#pDrop)">
+    <!-- Sun-baked gnarled pistachio branch -->
+    <path d="M 110,270 C 260,315 390,340 560,320 C 625,312 680,285 730,240" fill="none" stroke="#6B4F3B" stroke-width="18" stroke-linecap="round"/>
+    <path d="M 355,328 C 310,220 265,160 220,105" fill="none" stroke="#7A5C46" stroke-width="10" stroke-linecap="round"/>
+    <path d="M 480,325 C 535,235 585,175 640,125" fill="none" stroke="#7A5C46" stroke-width="10" stroke-linecap="round"/>
+
+    <!-- Compound oval pistachio leaves -->
+    <g fill="url(#pistLeaf)" stroke="#2F4A12" stroke-width="1.8">
+      <ellipse cx="220" cy="115" rx="44" ry="74" transform="rotate(-24 220 115)"/>
+      <ellipse cx="168" cy="210" rx="42" ry="68" transform="rotate(-68 168 210)"/>
+      <ellipse cx="322" cy="175" rx="42" ry="68" transform="rotate(32 322 175)"/>
+
+      <ellipse cx="635" cy="135" rx="44" ry="74" transform="rotate(26 635 135)"/>
+      <ellipse cx="535" cy="188" rx="42" ry="68" transform="rotate(-35 535 188)"/>
+      <ellipse cx="678" cy="245" rx="42" ry="68" transform="rotate(68 678 245)"/>
+    </g>
+
+    <!-- Hanging cluster of rosy-coral Antep pistachios -->
+    <path d="M 405,332 C 402,425 404,520 400,635" fill="none" stroke="#9A6B4C" stroke-width="8" stroke-linecap="round"/>
+    <g stroke="#9A6B4C" stroke-width="4">
+      <line x1="402" y1="420" x2="320" y2="465"/><line x1="402" y1="435" x2="485" y2="475"/>
+      <line x1="402" y1="510" x2="310" y2="565"/><line x1="402" y1="525" x2="495" y2="575"/>
+      <line x1="402" y1="595" x2="352" y2="665"/><line x1="402" y1="600" x2="452" y2="670"/>
+    </g>
+
+    <!-- Whole rosy-blush pistachio fruits on cluster -->
+    <g stroke="#881337" stroke-width="1.5">
+      <ellipse cx="305" cy="480" rx="40" ry="56" fill="url(#hullCoral)" transform="rotate(24 305 480)"/>
+      <ellipse cx="498" cy="490" rx="40" ry="56" fill="url(#hullCoral)" transform="rotate(-24 498 490)"/>
+      <ellipse cx="402" cy="462" rx="42" ry="58" fill="url(#hullCoral)"/>
+      <ellipse cx="298" cy="592" rx="40" ry="56" fill="url(#hullCoral)" transform="rotate(18 298 592)"/>
+      <ellipse cx="506" cy="600" rx="40" ry="56" fill="url(#hullCoral)" transform="rotate(-18 506 600)"/>
+      <ellipse cx="352" cy="686" rx="38" ry="54" fill="url(#hullCoral)" transform="rotate(10 352 686)"/>
+      <ellipse cx="454" cy="692" rx="38" ry="54" fill="url(#hullCoral)" transform="rotate(-10 454 692)"/>
+    </g>
+
+    <!-- ===== FOREGROUND CRACKED OPEN "YEŞİL ALTIN" GAZİANTEP PISTACHIOS ===== -->
+    <!-- Open pistachio 1 (Left bottom) -->
+    <g transform="translate(270,835) rotate(-18)">
+      <!-- Cream hard split shells -->
+      <path d="M -52,-8 C -58,-54 -14,-74 14,-56 C -8,-30 -12,18 -4,56 C -42,58 -52,24 -52,-8 Z" fill="#F5EFE6" stroke="#B49B7A" stroke-width="2.5"/>
+      <path d="M 52,-8 C 58,-54 14,-74 -14,-56 C 8,-30 12,18 4,56 C 42,58 52,24 52,-8 Z" fill="#EDE3D4" stroke="#B49B7A" stroke-width="2.5"/>
+      <!-- Vibrant emerald-green Antep kernel inside -->
+      <ellipse cx="0" cy="-2" rx="28" ry="44" fill="url(#kernelGreen)" stroke="#365314" stroke-width="1.8"/>
+      <path d="M -12,-28 C -2,-12 4,8 2,30" stroke="#7E22CE" stroke-width="4" opacity="0.45" stroke-linecap="round"/>
+    </g>
+
+    <!-- Open pistachio 2 (Right bottom) -->
+    <g transform="translate(525,840) rotate(22)">
+      <path d="M -50,-6 C -54,-52 -12,-70 12,-54 C -8,-28 -10,16 -2,52 C -40,54 -50,22 -50,-6 Z" fill="#F5EFE6" stroke="#B49B7A" stroke-width="2.5"/>
+      <path d="M 50,-6 C 54,-52 12,-70 -12,-54 C 8,-28 10,16 2,52 C 40,54 50,22 50,-6 Z" fill="#EDE3D4" stroke="#B49B7A" stroke-width="2.5"/>
+      <ellipse cx="0" cy="-2" rx="27" ry="42" fill="url(#kernelGreen)" stroke="#365314" stroke-width="1.8"/>
+      <path d="M 10,-24 C 2,-8 -4,10 -2,28" stroke="#9333EA" stroke-width="4" opacity="0.45" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

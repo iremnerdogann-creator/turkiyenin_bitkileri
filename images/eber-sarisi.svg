@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <radialGradient id="eberBg" cx="50%" cy="38%" r="64%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="52%" stop-color="#FEF9C3"/>
+      <stop offset="100%" stop-color="#DCFCE7"/>
+    </radialGradient>
+    <radialGradient id="goldSun" cx="50%" cy="28%" r="40%">
+      <stop offset="0%" stop-color="#FACC15" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="eberPetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="48%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#CA8A04"/>
+    </linearGradient>
+    <linearGradient id="eberLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="55%" stop-color="#15803D"/>
+      <stop offset="100%" stop-color="#14532D"/>
+    </linearGradient>
+    <filter id="eDrop" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="2" dy="8" stdDeviation="8" flood-color="#854D0E" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#eberBg)"/>
+  <circle cx="400" cy="270" r="320" fill="url(#goldSun)"/>
+
+  <g filter="url(#eDrop)">
+    <!-- Sturdy vertical stem of Thermopsis turcica -->
+    <path d="M 400,920 C 398,710 402,480 402,135" fill="none" stroke="#166534" stroke-width="14" stroke-linecap="round"/>
+
+    <!-- Trifoliate (3-leaflet) lush green leaves -->
+    <g transform="translate(396,745)">
+      <path d="M 0,0 C -55,-38 -135,-36 -188,10 C -132,54 -52,46 0,0 Z" fill="url(#eberLeaf)" stroke="#14532D" stroke-width="1.8"/>
+      <path d="M -8,4 C -48,-62 -102,-115 -148,-126 C -118,-62 -72,-12 -8,4 Z" fill="url(#eberLeaf)" stroke="#14532D" stroke-width="1.8"/>
+      <path d="M -6,8 C -46,66 -98,116 -142,126 C -112,62 -68,18 -6,8 Z" fill="url(#eberLeaf)" stroke="#14532D" stroke-width="1.8"/>
+    </g>
+    <g transform="translate(406,715)">
+      <path d="M 0,0 C 55,-38 135,-36 188,10 C 132,54 52,46 0,0 Z" fill="url(#eberLeaf)" stroke="#14532D" stroke-width="1.8"/>
+      <path d="M 8,4 C 48,-62 102,-115 148,-126 C 118,-62 72,-12 8,4 Z" fill="url(#eberLeaf)" stroke="#14532D" stroke-width="1.8"/>
+      <path d="M 6,8 C 46,66 98,116 142,126 C 112,62 68,18 6,8 Z" fill="url(#eberLeaf)" stroke="#14532D" stroke-width="1.8"/>
+    </g>
+
+    <!-- ===== BOTANICAL MIRACLE: TRIPLE-CARPEL FRUIT CLUSTER (3 Meyveli Tek Baklagil!) ===== -->
+    <g transform="translate(555,540)">
+      <path d="M -150,35 C -90,25 -45,12 0,0" fill="none" stroke="#166534" stroke-width="7" stroke-linecap="round"/>
+      <!-- 3 free silky green seed pods emerging from ONE single flower! -->
+      <path d="M 0,0 C 18,-52 62,-84 108,-82 C 88,-32 45,-6 0,0 Z" fill="#86EFAC" stroke="#15803D" stroke-width="2"/>
+      <path d="M 0,0 C 48,-18 98,-12 136,16 C 92,38 42,26 0,0 Z" fill="#4ADE80" stroke="#15803D" stroke-width="2"/>
+      <path d="M 0,0 C 26,48 68,80 112,84 C 92,36 48,10 0,0 Z" fill="#22C55E" stroke="#15803D" stroke-width="2"/>
+    </g>
+
+    <!-- ===== RADIANT GOLDEN-YELLOW VERTICAL RACEME OF EBER SARISI ===== -->
+    <!-- Tier 1 (bottom, y=500) -->
+    <g transform="translate(402,500)">
+      <path d="M -14,6 C -76,-34 -128,-10 -122,42 C -82,58 -36,36 -10,18 Z" fill="url(#eberPetal)" stroke="#A16207" stroke-width="1.8"/>
+      <path d="M 14,6 C 76,-34 128,-10 122,42 C 82,58 36,36 10,18 Z" fill="url(#eberPetal)" stroke="#A16207" stroke-width="1.8"/>
+      <ellipse cx="0" cy="18" rx="44" ry="30" fill="#FDE047" stroke="#CA8A04" stroke-width="1.6"/>
+    </g>
+
+    <!-- Tier 2 (y=395) -->
+    <g transform="translate(402,395) scale(0.94)">
+      <path d="M -14,6 C -78,-36 -128,-12 -120,40 C -80,56 -34,34 -10,16 Z" fill="url(#eberPetal)" stroke="#A16207" stroke-width="1.8"/>
+      <path d="M 14,6 C 78,-36 128,-12 120,40 C 80,56 34,34 10,16 Z" fill="url(#eberPetal)" stroke="#A16207" stroke-width="1.8"/>
+      <ellipse cx="0" cy="16" rx="46" ry="32" fill="#FACC15" stroke="#CA8A04" stroke-width="1.6"/>
+    </g>
+
+    <!-- Tier 3 (y=295) -->
+    <g transform="translate(402,295) scale(0.84)">
+      <path d="M -14,6 C -76,-34 -124,-10 -116,38 C -78,54 -34,32 -10,16 Z" fill="url(#eberPetal)" stroke="#A16207" stroke-width="1.8"/>
+      <path d="M 14,6 C 76,-34 124,-10 116,38 C 78,54 34,32 10,16 Z" fill="url(#eberPetal)" stroke="#A16207" stroke-width="1.8"/>
+      <ellipse cx="0" cy="14" rx="44" ry="30" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.6"/>
+    </g>
+
+    <!-- Tier 4 (y=205) -->
+    <g transform="translate(402,205) scale(0.72)">
+      <path d="M -12,6 C -70,-32 -112,-10 -106,36 C -72,48 -32,28 -8,14 Z" fill="url(#eberPetal)" stroke="#A16207" stroke-width="1.8"/>
+      <path d="M 12,6 C 70,-32 112,-10 106,36 C 72,48 32,28 8,14 Z" fill="url(#eberPetal)" stroke="#A16207" stroke-width="1.8"/>
+      <ellipse cx="0" cy="10" rx="38" ry="26" fill="#FDE047" stroke="#CA8A04" stroke-width="1.6"/>
+    </g>
+
+    <!-- Crown golden buds -->
+    <g transform="translate(402,135)">
+      <ellipse cx="-18" cy="18" rx="16" ry="26" fill="#FACC15" transform="rotate(-18 -18 18)" stroke="#A16207" stroke-width="1.4"/>
+      <ellipse cx="18" cy="18" rx="16" ry="26" fill="#FACC15" transform="rotate(18 18 18)" stroke="#A16207" stroke-width="1.4"/>
+      <ellipse cx="0" cy="-6" rx="18" ry="30" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.4"/>
+    </g>
+  </g>
+</svg>

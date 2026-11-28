@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anadolu Florası — Türkiye Bitki Türleri Etkileşimli Rehberi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=3" />
+</head>
+<body>
+  <!-- Renkli Botanik Spektrum Şeridi -->
+  <div class="top-spectrum-bar" aria-hidden="true"></div>
+
+  <!-- Üst Gezinme ve Öğrenme Paneli -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="Ana sayfaya dön">
+        <div class="brand-emblem" aria-hidden="true">
+          <span>🌿</span>
+        </div>
+        <div class="brand-text">
+          <h1>Anadolu Florası</h1>
+          <p>26 Türkiye Bitki Türü · Renkli Botanik Atlası</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Ana bölümler">
+        <button class="nav-pill active" data-view="explore">
+          <span class="nav-icon">🌺</span>
+          <span>Türleri Keşfet</span>
+        </button>
+        <button class="nav-pill" data-view="map">
+          <span class="nav-icon">🗺️</span>
+          <span>Türkiye Haritası</span>
+        </button>
+        <button class="nav-pill" data-view="compare">
+          <span class="nav-icon">⚖️</span>
+          <span>Karşılaştır</span>
+        </button>
+        <button class="nav-pill" data-view="quiz">
+          <span class="nav-icon">🎮</span>
+          <span>Quiz & Oyunlar</span>
+        </button>
+      </nav>
+
+      <button class="progress-widget" id="progressWidget" title="Botanikçi Pasaportu & Rozetlerini Aç">
+        <div class="progress-top">
+          <span class="rank-badge" id="botanistRank">🌱 Meraklı Kaşif</span>
+          <span class="progress-count" id="progressCount">0 / 26</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressBarFill" style="width: 0%"></div>
+        </div>
+        <div class="progress-sub-hint">🏆 Rozet Pasaportunu Aç →</div>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== 1. KEŞFET GÖRÜNÜMÜ ==================== -->
+    <section id="view-explore" class="view-section active" aria-label="Bitki türlerini keşfet">
+      <!-- Renkli Eğitici Karşılama Paneli -->
+      <div class="hero-banner">
+        <div class="hero-content">
+          <div class="hero-tag">🇹🇷 7 Bölge · 3 Fitocoğrafya · 26 Eşsiz Anadolu Türü</div>
+          <h2>Türkiye’nin Eşsiz Bitkilerini <span>Renklerle, Sesle & Oyunlarla</span> Öğren</h2>
+          <p>
+            Endemik çiçeklerden göl nilüferlerine, anıtsal orman ağaçlarından şifalı kekiklere kadar
+            Türkiye florasını keşfet, sesli dinle, haritada gez ve eşleştirme oyunuyla pekiştir!
+          </p>
+          <div class="hero-actions">
+            <button class="btn-surprise" id="btnRandomPlant">
+              <span>🎲</span> Rastgele Bir Tür Öğren
+            </button>
+            <button class="btn-outline-hero" id="btnJumpMap">
+              <span>🗺️</span> Türkiye Haritasında Gör
+            </button>
+            <button class="btn-outline-hero" id="btnJumpMemory">
+              <span>🧩</span> Eşleştirme Oyunu
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-stats-grid">
+          <div class="hero-stat-card stat-green">
+            <span class="stat-num">~12.000</span>
+            <span class="stat-label">Bitki Taksonu</span>
+            <small>Tüm Avrupa kıtasına neredeyse denk zenginlik</small>
+          </div>
+          <div class="hero-stat-card stat-pink">
+            <span class="stat-num">%33+</span>
+            <span class="stat-label">Endemik Tür</span>
+            <small>3.500’den fazla tür yalnızca Türkiye’de yaşar</small>
+          </div>
+          <div class="hero-stat-card stat-amber">
+            <span class="stat-num">26 Tür</span>
+            <span class="stat-label">Zengin Atlas</span>
+            <small>Sesli anlatım, oyun, harita ve renk DNA’sı</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Renkli Hızlı Görsel Tür Şeridi (Botanical Color Ribbon) -->
+      <div class="species-ribbon-panel">
+        <div class="ribbon-header">
+          <span class="ribbon-title">🎨 Renklerle Hızlı Gezinti — Bir Görsele Tıkla, Anında Öğren</span>
+          <span class="ribbon-sub">26 farklı renk teması · Günün Türü ⭐</span>
+        </div>
+        <div class="species-ribbon-track" id="speciesRibbonTrack"></div>
+      </div>
+
+      <!-- YENİ: İnteraktif 12 Aylık Doğa Çiçeklenme Takvimi -->
+      <div class="bloom-wheel-panel">
+        <div class="bloom-wheel-head">
+          <div>
+            <strong>🌸 Aylara Göre Doğa Takvimi</strong>
+            <span id="bloomMonthSubtitle">Bir aya tıkla, o ayda Anadolu doğasında hangi bitkilerin çiçek açtığını gör!</span>
+          </div>
+          <button class="btn-step hidden" id="clearMonthBtn" style="padding:5px 12px; font-size:0.76rem;">Tüm Aylar</button>
+        </div>
+        <div class="bloom-wheel-grid" id="bloomWheelGrid"></div>
+      </div>
+
+      <!-- Renkli Filtre & Arama Kontrol Paneli -->
+      <div class="filter-panel">
+        <div class="filter-row-top">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Tür adı, Latince ad, şehir veya özellik ara (örn. Halfeti, Datça, safran, lavanta)..."
+              autocomplete="off"
+            />
+            <button class="search-clear hidden" id="clearSearchBtn" aria-label="Aramayı temizle">✕</button>
+          </div>
+
+          <div class="season-select-wrap">
+            <button class="fav-filter-btn" id="favFilterBtn" title="Sadece favori bitkilerini göster">
+              <span>❤️</span> Favorilerim (<span id="favCountNum">0</span>)
+            </button>
+            <select id="seasonFilter" aria-label="Mevsim filtresi">
+              <option value="all">🗓️ Tüm Mevsimler</option>
+              <option value="winter">❄️ Kış (Ara – Şub)</option>
+              <option value="spring">🌸 İlkbahar (Mar – May)</option>
+              <option value="summer">☀️ Yaz (Haz – Ağu)</option>
+              <option value="autumn">🍂 Sonbahar (Eyl – Kas)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-groups">
+          <div class="filter-chips" id="categoryFilters" aria-label="Kategori filtresi"></div>
+          <div class="filter-divider"></div>
+          <div class="filter-chips" id="regionFilters" aria-label="Fitocoğrafya bölgesi filtresi"></div>
+        </div>
+
+        <div class="filter-summary">
+          <span id="resultsCountText">20 bitki türü gösteriliyor</span>
+          <button class="reset-filters-btn hidden" id="resetFiltersBtn">Filtreleri Sıfırla</button>
+        </div>
+      </div>
+
+      <!-- Bitki Kartları Izgarası -->
+      <div class="plant-grid" id="plantGrid"></div>
+
+      <!-- Boş Sonuç Durumu -->
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon">🌱</div>
+        <h3>Aradığın kriterlere uygun bitki bulunamadı</h3>
+        <p>Farklı bir anahtar kelime deneyebilir veya tüm filtreleri sıfırlayabilirsin.</p>
+        <button class="btn-primary" id="emptyResetBtn">Tüm Türleri Göster</button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. GERÇEKÇİ TÜRKİYE FLORA HARİTASI ==================== -->
+    <section id="view-map" class="view-section" aria-label="İnteraktif Türkiye flora haritası">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Coğrafi & Ekolojik Botanik Atlası</span>
+          <h2>Türkiye’nin 3 Fitocoğrafya Bölgesi & 26 Türün Dağılımı</h2>
+          <p>Harita üzerindeki renkli işaretçilere, flora bölgelerine veya alttaki görsel şeride tıklayarak Türkiye’nin dört bir yanındaki bitkileri keşfet.</p>
+        </div>
+        <button class="btn-step" id="btnMapShowAll">🗺️ Tüm Bölgeleri Göster</button>
+      </div>
+
+      <!-- 3 Fitocoğrafya Bölgesi Renkli Bilgi Kartları -->
+      <div class="region-cards-row" id="mapRegionCards"></div>
+
+      <!-- Harita + Sağ Seçili Bitki Paneli -->
+      <div class="map-workspace">
+        <div class="map-canvas-card">
+          <div class="map-toolbar">
+            <span class="map-legend-title">📍 Haritada bir bitkiye veya bölgeye tıkla</span>
+            <div class="map-legend-dots">
+              <span class="legend-item"><i style="background:#0D9488"></i> Avrupa-Sibirya</span>
+              <span class="legend-item"><i style="background:#D97706"></i> Akdeniz</span>
+              <span class="legend-item"><i style="background:#EA580C"></i> İran-Turan</span>
+            </div>
+          </div>
+
+          <div class="svg-map-wrap" id="turkeyMapContainer">
+            <!-- Gerçek Coğrafi Ölçekli İnteraktif Türkiye Fitocoğrafya SVG Haritası -->
+            <svg viewBox="0 0 1000 460" class="turkey-svg" role="img" aria-label="Gerçek ölçekli Türkiye fitocoğrafya haritası">
+              <defs>
+                <linearGradient id="seaBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#CBEBFA" />
+                  <stop offset="50%" stop-color="#E0F4FD" />
+                  <stop offset="100%" stop-color="#BAE6FD" />
+                </linearGradient>
+                <linearGradient id="landShadowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FBF8F1" />
+                  <stop offset="100%" stop-color="#F2ECE0" />
+                </linearGradient>
+                <linearGradient id="zoneTealGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.45" />
+                  <stop offset="50%" stop-color="#0D9488" stop-opacity="0.52" />
+                  <stop offset="100%" stop-color="#059669" stop-opacity="0.55" />
+                </linearGradient>
+                <linearGradient id="zoneAmberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.44" />
+                  <stop offset="60%" stop-color="#F59E0B" stop-opacity="0.46" />
+                  <stop offset="100%" stop-color="#D97706" stop-opacity="0.48" />
+                </linearGradient>
+                <linearGradient id="zoneTerraGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FDBA74" stop-opacity="0.34" />
+                  <stop offset="55%" stop-color="#FB923C" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#EA580C" stop-opacity="0.36" />
+                </linearGradient>
+                <filter id="landDrop" x="-5%" y="-8%" width="110%" height="118%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0369A1" flood-opacity="0.18" />
+                </filter>
+                <filter id="pinShadow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.32" />
+                </filter>
+                <clipPath id="turkeyClip">
+                  <!-- Trakya -->
+                  <path d="M 91.1,127.4 L 98.8,108.3 L 106.5,85.3 L 101.1,72.0 L 116.8,56.4 L 143.9,52.4 L 174.1,54.7 L 184.5,81.2 L 211.5,96.8 L 222.8,98.5 L 219.2,111.2 L 198.0,110.1 L 170.9,108.3 L 148.4,114.1 L 131.7,133.2 L 115.5,144.7 L 92.0,166.0 L 91.1,152.8 L 111.0,135.5 L 101.1,133.2 Z" />
+                  <!-- Anadolu -->
+                  <path d="M 223.7,98.5 L 247.6,100.8 L 283.6,102.6 L 319.7,104.3 L 344.5,83.5 L 378.3,66.2 L 421.1,54.7 L 463.9,52.4 L 495.5,50.1 L 500.0,69.7 L 531.6,68.0 L 549.6,93.9 L 576.6,92.8 L 603.7,106.6 L 641.1,115.8 L 686.2,107.8 L 716.4,113.5 L 746.6,104.3 L 784.0,81.2 L 813.3,83.5 L 842.6,81.2 L 869.6,105.5 L 878.7,138.9 L 884.5,162.0 L 919.2,170.1 L 930.5,187.4 L 914.7,202.4 L 908.9,235.3 L 913.4,271.6 L 922.4,306.2 L 928.7,331.6 L 901.2,337.4 L 869.6,327.0 L 829.1,327.6 L 807.9,335.1 L 769.1,339.1 L 732.2,336.2 L 691.6,354.7 L 660.0,358.2 L 623.1,352.4 L 585.6,362.2 L 564.5,368.0 L 558.6,392.8 L 540.6,410.1 L 530.2,402.6 L 528.4,383.5 L 541.0,360.5 L 521.2,348.9 L 507.7,367.4 L 484.2,356.4 L 452.7,373.7 L 433.7,387.0 L 391.8,398.5 L 363.4,381.2 L 333.2,358.2 L 295.8,348.9 L 285.0,384.7 L 261.1,389.3 L 223.7,368.0 L 203.8,358.2 L 176.8,361.6 L 147.0,360.5 L 176.8,346.6 L 139.8,340.8 L 155.2,327.0 L 138.0,304.5 L 139.4,287.2 L 100.2,267.0 L 107.8,245.1 L 125.9,256.6 L 120.0,231.2 L 113.7,208.2 L 125.9,194.3 L 89.8,198.9 L 88.4,171.2 L 102.0,158.5 L 123.6,144.7 L 148.4,150.5 L 166.4,143.0 L 189.0,147.0 L 216.0,144.7 L 231.8,130.8 L 257.9,127.4 L 235.4,121.6 L 219.2,111.2 Z" />
+                </clipPath>
+              </defs>
+
+              <!-- Deniz Arka Planı & İnce Koordinat Izgarası -->
+              <rect width="1000" height="460" rx="20" fill="url(#seaBg)" />
+              <g stroke="#7DD3FC" stroke-width="0.7" stroke-dasharray="4 6" opacity="0.5">
+                <line x1="0" y1="115" x2="1000" y2="115" />
+                <line x1="0" y1="230" x2="1000" y2="230" />
+                <line x1="0" y1="345" x2="1000" y2="345" />
+                <line x1="250" y1="0" x2="250" y2="460" />
+                <line x1="500" y1="0" x2="500" y2="460" />
+                <line x1="750" y1="0" x2="750" y2="460" />
+              </g>
+
+              <!-- Zarif Pusula Gülü (Sol Üst) -->
+              <g transform="translate(50,52)" opacity="0.75">
+                <circle cx="0" cy="0" r="24" fill="#FFFFFF" fill-opacity="0.75" stroke="#0284C7" stroke-width="1.2" />
+                <path d="M 0,-18 L 4,-3 L 0,-6 L -4,-3 Z" fill="#0F766E" />
+                <path d="M 0,18 L 4,3 L 0,6 L -4,3 Z" fill="#94A3B8" />
+                <path d="M -18,0 L -3,-4 L -6,0 L -3,4 Z" fill="#94A3B8" />
+                <path d="M 18,0 L 3,-4 L 6,0 L 3,4 Z" fill="#94A3B8" />
+                <text x="0" y="-26" text-anchor="middle" font-size="10" font-weight="800" fill="#0369A1">K</text>
+              </g>
+
+              <!-- Deniz İsimleri -->
+              <text x="530" y="34" text-anchor="middle" class="map-sea-label">K A R A D E N İ Z</text>
+              <text x="176" y="132" text-anchor="middle" class="map-sea-small">Marmara</text>
+              <text x="42" y="290" text-anchor="middle" class="map-sea-label" transform="rotate(-90 42 290)">E G E  D E N İ Z İ</text>
+              <text x="355" y="438" text-anchor="middle" class="map-sea-label">A K D E N İ Z</text>
+
+              <!-- Türkiye Kara Kütlesi (Gölge + Taban) -->
+              <g filter="url(#landDrop)">
+                <path class="land-base" d="M 91.1,127.4 L 98.8,108.3 L 106.5,85.3 L 101.1,72.0 L 116.8,56.4 L 143.9,52.4 L 174.1,54.7 L 184.5,81.2 L 211.5,96.8 L 222.8,98.5 L 219.2,111.2 L 198.0,110.1 L 170.9,108.3 L 148.4,114.1 L 131.7,133.2 L 115.5,144.7 L 92.0,166.0 L 91.1,152.8 L 111.0,135.5 L 101.1,133.2 Z" />
+                <path class="land-base" d="M 223.7,98.5 L 247.6,100.8 L 283.6,102.6 L 319.7,104.3 L 344.5,83.5 L 378.3,66.2 L 421.1,54.7 L 463.9,52.4 L 495.5,50.1 L 500.0,69.7 L 531.6,68.0 L 549.6,93.9 L 576.6,92.8 L 603.7,106.6 L 641.1,115.8 L 686.2,107.8 L 716.4,113.5 L 746.6,104.3 L 784.0,81.2 L 813.3,83.5 L 842.6,81.2 L 869.6,105.5 L 878.7,138.9 L 884.5,162.0 L 919.2,170.1 L 930.5,187.4 L 914.7,202.4 L 908.9,235.3 L 913.4,271.6 L 922.4,306.2 L 928.7,331.6 L 901.2,337.4 L 869.6,327.0 L 829.1,327.6 L 807.9,335.1 L 769.1,339.1 L 732.2,336.2 L 691.6,354.7 L 660.0,358.2 L 623.1,352.4 L 585.6,362.2 L 564.5,368.0 L 558.6,392.8 L 540.6,410.1 L 530.2,402.6 L 528.4,383.5 L 541.0,360.5 L 521.2,348.9 L 507.7,367.4 L 484.2,356.4 L 452.7,373.7 L 433.7,387.0 L 391.8,398.5 L 363.4,381.2 L 333.2,358.2 L 295.8,348.9 L 285.0,384.7 L 261.1,389.3 L 223.7,368.0 L 203.8,358.2 L 176.8,361.6 L 147.0,360.5 L 176.8,346.6 L 139.8,340.8 L 155.2,327.0 L 138.0,304.5 L 139.4,287.2 L 100.2,267.0 L 107.8,245.1 L 125.9,256.6 L 120.0,231.2 L 113.7,208.2 L 125.9,194.3 L 89.8,198.9 L 88.4,171.2 L 102.0,158.5 L 123.6,144.7 L 148.4,150.5 L 166.4,143.0 L 189.0,147.0 L 216.0,144.7 L 231.8,130.8 L 257.9,127.4 L 235.4,121.6 L 219.2,111.2 Z" />
+              </g>
+
+              <!-- 3 Fitocoğrafya Bölgesi Renkli Katmanları (Gerçek Sınırlar) -->
+              <g clip-path="url(#turkeyClip)">
+                <!-- İran-Turan (İç, Doğu ve Güneydoğu Anadolu) -->
+                <rect x="80" y="45" width="870" height="380" class="phyto-zone zone-iran-turan" data-zone="iran-turan" fill="url(#zoneTerraGrad)" />
+                <!-- Avrupa-Sibirya (Karadeniz Kıyı + Kuzey Anadolu Dağları + Kuzey Marmara/Kazdağı) -->
+                <path class="phyto-zone zone-avrupa-sibirya" data-zone="avrupa-sibirya" fill="url(#zoneTealGrad)"
+                  d="M 80,45 L 890,45 L 865,126 Q 785,148 690,146 Q 570,136 455,134 Q 340,142 230,152 Q 165,172 115,198 L 80,192 Z" />
+                <!-- Akdeniz (Güney Marmara, Ege, Göller Yöresi, Toroslar, Çukurova & Hatay) -->
+                <path class="phyto-zone zone-akdeniz" data-zone="akdeniz" fill="url(#zoneAmberGrad)"
+                  d="M 80,194 Q 165,195 225,222 Q 285,255 340,295 Q 430,308 530,296 Q 595,295 605,360 L 580,425 L 80,425 Z" />
+              </g>
+
+              <!-- Keskin Kıyı Sınırı Çizgisi -->
+              <g fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round" opacity="0.65" pointer-events="none">
+                <path d="M 91.1,127.4 L 98.8,108.3 L 106.5,85.3 L 101.1,72.0 L 116.8,56.4 L 143.9,52.4 L 174.1,54.7 L 184.5,81.2 L 211.5,96.8 L 222.8,98.5 L 219.2,111.2 L 198.0,110.1 L 170.9,108.3 L 148.4,114.1 L 131.7,133.2 L 115.5,144.7 L 92.0,166.0 L 91.1,152.8 L 111.0,135.5 L 101.1,133.2 Z" />
+                <path d="M 223.7,98.5 L 247.6,100.8 L 283.6,102.6 L 319.7,104.3 L 344.5,83.5 L 378.3,66.2 L 421.1,54.7 L 463.9,52.4 L 495.5,50.1 L 500.0,69.7 L 531.6,68.0 L 549.6,93.9 L 576.6,92.8 L 603.7,106.6 L 641.1,115.8 L 686.2,107.8 L 716.4,113.5 L 746.6,104.3 L 784.0,81.2 L 813.3,83.5 L 842.6,81.2 L 869.6,105.5 L 878.7,138.9 L 884.5,162.0 L 919.2,170.1 L 930.5,187.4 L 914.7,202.4 L 908.9,235.3 L 913.4,271.6 L 922.4,306.2 L 928.7,331.6 L 901.2,337.4 L 869.6,327.0 L 829.1,327.6 L 807.9,335.1 L 769.1,339.1 L 732.2,336.2 L 691.6,354.7 L 660.0,358.2 L 623.1,352.4 L 585.6,362.2 L 564.5,368.0 L 558.6,392.8 L 540.6,410.1 L 530.2,402.6 L 528.4,383.5 L 541.0,360.5 L 521.2,348.9 L 507.7,367.4 L 484.2,356.4 L 452.7,373.7 L 433.7,387.0 L 391.8,398.5 L 363.4,381.2 L 333.2,358.2 L 295.8,348.9 L 285.0,384.7 L 261.1,389.3 L 223.7,368.0 L 203.8,358.2 L 176.8,361.6 L 147.0,360.5 L 176.8,346.6 L 139.8,340.8 L 155.2,327.0 L 138.0,304.5 L 139.4,287.2 L 100.2,267.0 L 107.8,245.1 L 125.9,256.6 L 120.0,231.2 L 113.7,208.2 L 125.9,194.3 L 89.8,198.9 L 88.4,171.2 L 102.0,158.5 L 123.6,144.7 L 148.4,150.5 L 166.4,143.0 L 189.0,147.0 L 216.0,144.7 L 231.8,130.8 L 257.9,127.4 L 235.4,121.6 L 219.2,111.2 Z" />
+              </g>
+
+              <!-- Doğal Göller (Van, Tuz, Beyşehir, Eğirdir) -->
+              <g fill="#7DD3FC" stroke="#0284C7" stroke-width="1.2" opacity="0.88" pointer-events="none">
+                <path d="M 824.6,258.3 L 841.2,238.2 L 862.9,231.2 L 867.4,248.5 L 859.3,265.8 L 838.1,264.7 Z" />
+                <path d="M 405.3,223.7 L 420.2,231.2 L 429.2,250.8 L 413.0,258.3 L 405.3,241.0 Z" />
+                <path d="M 327.4,291.2 L 339.1,294.7 L 336.4,307.4 L 325.5,302.8 Z" />
+                <path d="M 300.3,271.6 L 306.6,276.2 L 303.0,293.5 L 297.6,287.2 Z" />
+              </g>
+
+              <!-- Topografik Dağ İkonları (Kaçkarlar, Toroslar, Erciyes, Ağrı) -->
+              <g fill="#64748B" opacity="0.34" pointer-events="none">
+                <!-- Kaçkarlar -->
+                <path d="M 748,136 L 758,120 L 768,136 Z M 762,138 L 774,118 L 786,138 Z" />
+                <!-- Ağrı Dağı -->
+                <path d="M 884,195 L 897,172 L 910,195 Z" />
+                <!-- Erciyes -->
+                <path d="M 498,255 L 508,238 L 518,255 Z" />
+                <!-- Toros Sıradağları -->
+                <path d="M 392,356 L 402,340 L 412,356 Z M 415,350 L 425,334 L 435,350 Z M 440,342 L 450,326 L 460,342 Z" />
+              </g>
+
+              <!-- Flora Bölge Etiketleri -->
+              <text x="540" y="114" text-anchor="middle" class="zone-map-text zone-text-teal">Avrupa-Sibirya Florası</text>
+              <text x="665" y="255" text-anchor="middle" class="zone-map-text zone-text-terracotta">İran-Turan Florası</text>
+              <text x="208" y="314" text-anchor="middle" class="zone-map-text zone-text-amber">Akdeniz Florası</text>
+
+              <!-- 20 Bitki İşaretçisi (JS ile doldurulur) -->
+              <g id="mapPinsLayer"></g>
+            </svg>
+          </div>
+
+          <!-- Harita Altı: Bölgedeki Bitkilerin Renkli Küçük Görsel Şeridi -->
+          <div class="map-species-strip-wrap">
+            <div class="map-strip-label" id="mapStripLabel">Haritadaki Türler (20)</div>
+            <div class="map-species-strip" id="mapSpeciesStrip"></div>
+          </div>
+        </div>
+
+        <!-- Sağ Seçili Bitki Önizleme Paneli -->
+        <aside class="map-side-panel" id="mapSidePanel"></aside>
+      </div>
+    </section>
+
+    <!-- ==================== 3. KARŞILAŞTIRMA LABORATUVARI ==================== -->
+    <section id="view-compare" class="view-section" aria-label="Bitki türleri karşılaştırma laboratuvarı">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Etkileşimli Botanik Laboratuvarı</span>
+          <h2>İki Bitki Türünü Yan Yana Karşılaştır</h2>
+          <p>Farklı bölgelerdeki iki türü seç; doğal renk DNA’larını, rakım aralıklarını, çiçeklenme aylarını ve ayırt edici özelliklerini renkli panelde kıyasla.</p>
+        </div>
+        <button class="btn-surprise" id="btnRandomCompare">
+          <span>🔀</span> Rastgele İkili Karşılaştır
+        </button>
+      </div>
+
+      <div class="compare-selector-bar">
+        <div class="compare-select-box" id="compareBoxA">
+          <label for="compareSelectA">1. Bitki Türü</label>
+          <select id="compareSelectA"></select>
+        </div>
+        <div class="vs-badge" aria-hidden="true">VS</div>
+        <div class="compare-select-box" id="compareBoxB">
+          <label for="compareSelectB">2. Bitki Türü</label>
+          <select id="compareSelectB"></select>
+        </div>
+      </div>
+
+      <div id="compareContent" class="compare-stage"></div>
+    </section>
+
+    <!-- ==================== 4. QUİZ, EŞLEŞTİRME OYUNU & HAFIZA KARTLARI ==================== -->
+    <section id="view-quiz" class="view-section" aria-label="Öğrenme testi, eşleştirme oyunu ve hafıza kartları">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Eğlenceli Pekiştirme & Aktif Öğrenme</span>
+          <h2>Bilgi Yarışması, Görsel Eşleştirme & 3D Kartlar</h2>
+          <p>26 Türkiye türü arasından görselleri eşleştir, bilgi yarışmasını çöz ve rozetlerini topla!</p>
+        </div>
+        <div class="sub-mode-switcher">
+          <button class="sub-tab active" data-learn-mode="quiz">🎯 Bilgi Yarışması</button>
+          <button class="sub-tab" data-learn-mode="memory">🧩 Eşleştirme Oyunu</button>
+          <button class="sub-tab" data-learn-mode="flashcards">🃏 3D Hafıza Kartları</button>
+        </div>
+      </div>
+
+      <!-- Quiz Alanı -->
+      <div id="learn-quiz" class="learn-subview active">
+        <div class="quiz-container" id="quizContainer"></div>
+      </div>
+
+      <!-- YENİ: Görsel Eşleştirme Oyunu -->
+      <div id="learn-memory" class="learn-subview">
+        <div class="memory-workspace" id="memoryWorkspace"></div>
+      </div>
+
+      <!-- Flashcards Alanı -->
+      <div id="learn-flashcards" class="learn-subview">
+        <div class="flashcard-workspace" id="flashcardWorkspace"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== DİNAMİK RENKLİ BİTKİ DETAY PANELİ (MODAL) ==================== -->
+  <div class="modal-backdrop hidden" id="plantModal" role="dialog" aria-modal="true" aria-labelledby="modalPlantName">
+    <div class="modal-panel" id="modalPanel">
+      <button class="modal-close-btn" id="closeModalBtn" aria-label="Paneli kapat">✕</button>
+      <div id="modalBody" class="modal-body-scroll"></div>
+    </div>
+  </div>
+
+  <!-- ==================== BOTANİKÇİ PASAPORTU & ROZETLER MODALI ==================== -->
+  <div class="modal-backdrop hidden" id="badgesModal" role="dialog" aria-modal="true" aria-labelledby="badgesModalTitle">
+    <div class="modal-panel badges-modal-panel">
+      <button class="modal-close-btn" id="closeBadgesBtn" aria-label="Pasaportu kapat">✕</button>
+      <div id="badgesModalBody" class="modal-body-scroll"></div>
+    </div>
+  </div>
+
+  <!-- Bildirim Toast -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <footer class="app-footer">
+    <p>
+      <strong>Anadolu Florası</strong> — Türkiye’nin 20 ikonik bitki türünü renkler, görseller ve harita ile öğreten etkileşimli botanik rehberi.
+      Doğadaki endemik ve soğanlı bitkileri koparmayalım, fotoğraflayıp koruyalım. 🌿
+    </p>
+  </footer>
+
+  <script src="js/data.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
+</body>
+</html>

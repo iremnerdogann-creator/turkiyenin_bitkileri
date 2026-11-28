@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <linearGradient id="coastalBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E6F7FA"/>
+      <stop offset="56%" stop-color="#F6FBF9"/>
+      <stop offset="78%" stop-color="#FDF3DC"/>
+      <stop offset="100%" stop-color="#F2D7A5"/>
+    </linearGradient>
+    <radialGradient id="seaGlow" cx="50%" cy="28%" r="44%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glaucousLeaf" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3B6E68"/>
+      <stop offset="50%" stop-color="#69A197"/>
+      <stop offset="100%" stop-color="#9BC4BC"/>
+    </linearGradient>
+    <linearGradient id="whitePetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#F1F7F6"/>
+      <stop offset="100%" stop-color="#D7E6E4"/>
+    </linearGradient>
+    <linearGradient id="trumpetCup" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#EDF7F5"/>
+      <stop offset="100%" stop-color="#C8E6DF"/>
+    </linearGradient>
+    <filter id="soft" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0F4C5C" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#coastalBg)"/>
+  <circle cx="400" cy="290" r="320" fill="url(#seaGlow)"/>
+
+  <!-- Warm coastal sand dune mound -->
+  <path d="M 0,830 Q 220,760 420,795 Q 640,835 800,775 L 800,1000 L 0,1000 Z" fill="#F0D098" opacity="0.65"/>
+  <path d="M 0,875 Q 280,825 510,858 Q 690,885 800,845 L 800,1000 L 0,1000 Z" fill="#E3BC7D" opacity="0.5"/>
+
+  <g filter="url(#soft)">
+    <!-- Curved strap-like bluish-green coastal leaves -->
+    <path d="M 385,845 C 290,720 185,620 140,460 C 175,565 270,665 368,835 Z" fill="url(#glaucousLeaf)" stroke="#2E5954" stroke-width="1.5"/>
+    <path d="M 392,845 C 335,695 275,540 280,380 C 306,520 355,665 402,840 Z" fill="url(#glaucousLeaf)" stroke="#2E5954" stroke-width="1.5"/>
+    <path d="M 412,845 C 470,700 545,560 625,430 C 575,565 505,695 432,840 Z" fill="url(#glaucousLeaf)" stroke="#2E5954" stroke-width="1.5"/>
+    <path d="M 418,845 C 520,745 620,680 685,575 C 618,690 520,770 436,845 Z" fill="url(#glaucousLeaf)" stroke="#2E5954" stroke-width="1.5"/>
+
+    <!-- Strong upright flower stalk -->
+    <path d="M 402,845 C 402,690 404,540 402,385" fill="none" stroke="#4F8A7E" stroke-width="16" stroke-linecap="round"/>
+
+    <!-- Papery bracts at umbel base -->
+    <path d="M 395,392 C 350,370 330,335 340,305 C 365,332 385,360 398,385 Z" fill="#D9C7A7" opacity="0.88"/>
+    <path d="M 408,392 C 455,372 475,335 462,305 C 438,332 420,360 405,385 Z" fill="#D9C7A7" opacity="0.88"/>
+
+    <!-- ===== LEFT SEA DAFFODIL BLOSSOM ===== -->
+    <g transform="translate(270,340) rotate(-32)">
+      <!-- Long greenish-white floral tube -->
+      <path d="M 105,62 C 62,36 28,18 0,0" fill="none" stroke="#9AC9BA" stroke-width="10" stroke-linecap="round"/>
+      <!-- 6 slender ribbon tepals -->
+      <path d="M 0,0 C -45,-65 -80,-95 -112,-105 C -76,-60 -42,-24 0,0 Z" fill="url(#whitePetal)" stroke="#CBD5E1" stroke-width="1.2"/>
+      <path d="M 0,0 C 12,-78 24,-118 44,-136 C 34,-82 22,-36 0,0 Z" fill="url(#whitePetal)" stroke="#CBD5E1" stroke-width="1.2"/>
+      <path d="M 0,0 C -85,-12 -125,8 -148,30 C -92,22 -42,14 0,0 Z" fill="url(#whitePetal)" stroke="#CBD5E1" stroke-width="1.2"/>
+      <path d="M 0,0 C -40,68 -62,102 -78,128 C -36,84 -16,42 0,0 Z" fill="url(#whitePetal)" stroke="#CBD5E1" stroke-width="1.2"/>
+      <path d="M 0,0 C 65,-38 98,-52 126,-56 C 84,-24 44,-8 0,0 Z" fill="url(#whitePetal)" stroke="#CBD5E1" stroke-width="1.2"/>
+      <!-- Scalloped central trumpet crown -->
+      <path d="M -28,-22 C -68,-44 -92,-16 -72,18 C -56,48 -18,52 12,26 C 30,8 26,-26 -28,-22 Z" fill="url(#trumpetCup)" stroke="#B6D8D2" stroke-width="1.6"/>
+      <!-- Golden stamens -->
+      <path d="M -10,0 L -56,-20 M -10,0 L -64,4 M -10,0 L -50,24" stroke="#E2E8F0" stroke-width="2.2"/>
+      <ellipse cx="-60" cy="-22" rx="7" ry="3.5" fill="#F59E0B" transform="rotate(-20 -60 -22)"/>
+      <ellipse cx="-68" cy="4" rx="7" ry="3.5" fill="#F59E0B"/>
+      <ellipse cx="-54" cy="26" rx="7" ry="3.5" fill="#F59E0B" transform="rotate(24 -54 26)"/>
+    </g>
+
+    <!-- ===== RIGHT SEA DAFFODIL BLOSSOM ===== -->
+    <g transform="translate(534,330) rotate(32)">
+      <path d="M -105,62 C -62,36 -28,18 0,0" fill="none" stroke="#9AC9BA" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 0,0 C 45,-65 80,-95 112,-105 C 76,-60 42,-24 0,0 Z" fill="url(#whitePetal)" stroke="#CBD5E1" stroke-width="1.2"/>
+      <path d="M 0,0 C -12,-78 -24,-118 -44,-136 C -34,-82 -22,-36 0,0 Z" fill="url(#whitePetal)" stroke="#CBD5E1" stroke-width="1.2"/>
+      <path d="M 0,0 C 85,-12 125,8 148,30 C 92,22 42,14 0,0 Z" fill="url(#whitePetal)" stroke="#CBD5E1" stroke-width="1.2"/>
+      <path d="M 0,0 C 40,68 62,102 78,128 C 36,84 16,42 0,0 Z" fill="url(#whitePetal)" stroke="#CBD5E1" stroke-width="1.2"/>
+      <path d="M 0,0 C -65,-38 -98,-52 -126,-56 C -84,-24 -44,-8 0,0 Z" fill="url(#whitePetal)" stroke="#CBD5E1" stroke-width="1.2"/>
+      <path d="M 28,-22 C 68,-44 92,-16 72,18 C 56,48 18,52 -12,26 C -30,8 -26,-26 28,-22 Z" fill="url(#trumpetCup)" stroke="#B6D8D2" stroke-width="1.6"/>
+      <path d="M 10,0 L 56,-20 M 10,0 L 64,4 M 10,0 L 50,24" stroke="#E2E8F0" stroke-width="2.2"/>
+      <ellipse cx="60" cy="-22" rx="7" ry="3.5" fill="#F59E0B" transform="rotate(20 60 -22)"/>
+      <ellipse cx="68" cy="4" rx="7" ry="3.5" fill="#F59E0B"/>
+      <ellipse cx="54" cy="26" rx="7" ry="3.5" fill="#F59E0B" transform="rotate(-24 54 26)"/>
+    </g>
+
+    <!-- ===== TOP CENTER STAR BLOSSOM ===== -->
+    <g transform="translate(402,225)">
+      <path d="M 0,165 L 0,16" stroke="#8EC2B2" stroke-width="10" stroke-linecap="round"/>
+      <!-- 6 Radiant White Star Petals -->
+      <path d="M 0,0 C -26,-70 -18,-135 0,-168 C 18,-135 26,-70 0,0 Z" fill="url(#whitePetal)" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 0,0 C 56,-52 112,-76 154,-82 C 118,-44 68,-14 0,0 Z" fill="url(#whitePetal)" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 0,0 C -56,-52 -112,-76 -154,-82 C -118,-44 -68,-14 0,0 Z" fill="url(#whitePetal)" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 0,0 C 70,10 124,42 152,72 C 106,56 54,32 0,0 Z" fill="url(#whitePetal)" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 0,0 C -70,10 -124,42 -152,72 C -106,56 -54,32 0,0 Z" fill="url(#whitePetal)" stroke="#CBD5E1" stroke-width="1.3"/>
+      <path d="M 0,0 C -24,62 -16,112 0,136 C 16,112 24,62 0,0 Z" fill="url(#whitePetal)" stroke="#CBD5E1" stroke-width="1.3"/>
+      <!-- Luminous 12-toothed central cup -->
+      <path d="M -52,-32 L -32,-52 L 0,-60 L 32,-52 L 52,-32 L 56,4 L 38,38 L 0,48 L -38,38 L -56,4 Z" fill="url(#trumpetCup)" stroke="#A7D7CE" stroke-width="2"/>
+      <!-- Golden anthers halo -->
+      <circle cx="0" cy="-6" r="14" fill="#D1FAE5" opacity="0.7"/>
+      <ellipse cx="-26" cy="-34" rx="8" ry="4" fill="#F59E0B" transform="rotate(-35 -26 -34)"/>
+      <ellipse cx="26" cy="-34" rx="8" ry="4" fill="#F59E0B" transform="rotate(35 26 -34)"/>
+      <ellipse cx="0" cy="-46" rx="8" ry="4" fill="#F59E0B"/>
+      <ellipse cx="-34" cy="6" rx="8" ry="4" fill="#F59E0B" transform="rotate(20 -34 6)"/>
+      <ellipse cx="34" cy="6" rx="8" ry="4" fill="#F59E0B" transform="rotate(-20 34 6)"/>
+      <ellipse cx="0" cy="24" rx="8" ry="4" fill="#F59E0B"/>
+    </g>
+  </g>
+</svg>
